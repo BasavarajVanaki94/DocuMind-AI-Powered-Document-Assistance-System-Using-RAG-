@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: local-rag
+
+  ai:
+    ollama:
+      chat:
+        options:
+          model: gemma4:latest
+          temperature: 0.2
+          think-option: false
+
+      embedding:
+        options:
+          model: nomic-embed-text
+
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: documind
+        initialize-schema: true
+        use-tls: false
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
